@@ -9,6 +9,7 @@ from logger import log_event
 import sys
 
 
+
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
     print(f"Screen width: {SCREEN_WIDTH}")
@@ -17,6 +18,7 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock=pygame.time.Clock()
     dt=0.0
+    asteroids_shot=0
     updatable= pygame.sprite.Group()
     drawable= pygame.sprite.Group()
     asteroids= pygame.sprite.Group()
@@ -36,6 +38,7 @@ def main():
 
     while True:
         log_state()
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
@@ -47,13 +50,15 @@ def main():
             if a.collides_with(player):
                 log_event("player_hit")
                 print("Game Over!")
+                print(f"{asteroids_shot} asteroids killed!")
                 sys.exit()
         for a in asteroids:
             for s in shots:
                 if s.collides_with(a):
                     log_event("asteroid_shot")
                     a.split()
-                    s.kill() 
+                    s.kill()
+                    asteroids_shot+=1 
         for item in drawable:
             item.draw(screen)        
        
